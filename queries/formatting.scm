@@ -28,7 +28,6 @@
 ; ---- operators ----
 ["=" ":=" "<-" "::"] @prepend_space @append_space
 "=>" @prepend_space @append_space @append_input_softline
-; "=>" @append_spaced_softline @append_indent_start
 (binary_expression operator: _ @prepend_input_softline @append_space)
 (function_type "->" @prepend_input_softline @append_space)
 (type_declaration "|" @prepend_input_softline @append_space)
@@ -70,16 +69,16 @@
                 "}" @prepend_spaced_softline @prepend_indent_end)
 (import_list "{" @append_spaced_softline @append_indent_start
              "}" @prepend_spaced_softline @prepend_indent_end)
-(interface_body "{" @append_spaced_softline @append_indent_start
-                "}" @prepend_spaced_softline @prepend_indent_end)
-(instance_body "{" @append_spaced_softline @append_indent_start
-               "}" @prepend_spaced_softline @prepend_indent_end)
-(do_expression "{" @append_spaced_softline @append_indent_start
-               "}" @prepend_spaced_softline @prepend_indent_end)
-(implicit_where "{" @append_spaced_softline @append_indent_start
-                "}" @prepend_spaced_softline @prepend_indent_end)
-(explicit_where "{" @append_spaced_softline @append_indent_start
-                "}" @prepend_spaced_softline @prepend_indent_end)
+(interface_body "{" @append_hardline @append_indent_start
+                "}" @prepend_hardline @prepend_indent_end)
+(instance_body "{" @append_hardline @append_indent_start
+               "}" @prepend_hardline @prepend_indent_end)
+(do_expression "{" @append_hardline @append_indent_start
+               "}" @prepend_hardline @prepend_indent_end)
+(implicit_where "{" @append_hardline @append_indent_start
+                "}" @prepend_hardline @prepend_indent_end)
+(explicit_where "{" @append_hardline @append_indent_start
+                "}" @prepend_hardline @prepend_indent_end)
 (record "{" @append_antispace . "}")
 
 ; ---- brackets and parentheses ----
