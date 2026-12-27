@@ -14,6 +14,11 @@ const PREC = {
   unary: 10,
   access: 11,
   call: 12,
+  bitwise_shift: 13,
+  bitwise_and: 14,
+  bitwise_xor: 15,
+  bitwise_or: 16,
+  alternative: 17,
 };
 
 function braced($, rule) {
@@ -397,6 +402,13 @@ module.exports = grammar({
           ["*", PREC.multiplicative],
           ["/", PREC.multiplicative],
           ["%", PREC.multiplicative],
+          ["<<", PREC.bitwise_shift],
+          [">>", PREC.bitwise_shift],
+          [">>>", PREC.bitwise_shift],
+          ["&", PREC.bitwise_and],
+          ["^", PREC.bitwise_xor],
+          ["|", PREC.bitwise_or],
+          ["<|>", PREC.alternative],
         ].map(([op, p]) =>
           prec.left(
             p,
@@ -412,7 +424,7 @@ module.exports = grammar({
       prec(
         PREC.unary,
         seq(
-          field("operator", choice("!", "-")),
+          field("operator", choice("!", "-", "~")),
           field("argument", $._expression),
         ),
       ),
