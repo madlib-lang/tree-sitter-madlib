@@ -28,6 +28,7 @@
 ; ---- operators ----
 ["=" ":=" "<-" "::"] @prepend_space @append_space
 "=>" @prepend_space @append_space @append_input_softline
+; "=>" @append_spaced_softline @append_indent_start
 (binary_expression operator: _ @prepend_input_softline @append_space)
 (function_type "->" @prepend_input_softline @append_space)
 (type_declaration "|" @prepend_input_softline @append_space)
@@ -35,6 +36,17 @@
 (field ":" @append_space)
 (field_pattern ":" @append_space)
 "," @append_spaced_softline
+
+; indent where-arm bodies (blocks are left out, they indent themselves)
+(where_arm
+  body: [
+    (abstraction) (application) (if_expression) (ternary_expression)
+    (where_expression) (do_expression) (binary_expression)
+    (unary_expression) (access) (access_shorthand) (record) (list) (tuple)
+    (template_string) (string) (char) (number) (boolean) (identifier)
+    (type_identifier) (placeholder) (parenthesized_expression)
+    (extern_expression) (foreign_fence) (annotated_expression)
+  ] @prepend_indent_start @append_indent_end)
 
 ; ---- space-separated arguments ----
 (type_application argument: _ @prepend_space)
