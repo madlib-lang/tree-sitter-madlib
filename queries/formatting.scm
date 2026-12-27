@@ -1,0 +1,84 @@
+[(string) (template_string) (foreign_fence) (line_comment) (block_comment)] @leaf
+
+(source_file (_) @allow_blank_line_before)
+(source_file (_) @append_hardline)
+
+(assignment "=" @prepend_space @append_space)
+
+; ---- keep verbatim ----
+[(string) (char) (template_string) (foreign_fence)
+ (line_comment) (block_comment)] @leaf
+
+; ---- lines and comments ----
+(source_file (_) @prepend_input_softline @allow_blank_line_before)
+(block (_) @prepend_input_softline @allow_blank_line_before)
+(do_expression (_) @prepend_input_softline @allow_blank_line_before)
+(interface_body (_) @prepend_input_softline @allow_blank_line_before)
+(instance_body (_) @prepend_input_softline @allow_blank_line_before)
+(where_arm) @prepend_spaced_softline
+[(line_comment) (block_comment)] @prepend_input_softline
+(line_comment) @append_hardline
+(block_comment) @append_input_softline
+
+; ---- keywords ----
+["import" "type" "alias" "interface" "instance" "derive" "export"
+ "extern" "return" "if" "where" "do" "#iftarget" "#elseif"] @append_space
+["from" "else"] @prepend_space @append_space
+
+; ---- operators ----
+["=" ":=" "<-" "::"] @prepend_space @append_space
+"=>" @prepend_space @append_space @append_input_softline
+(binary_expression operator: _ @prepend_input_softline @append_space)
+(function_type "->" @prepend_input_softline @append_space)
+(type_declaration "|" @prepend_input_softline @append_space)
+(ternary_expression ["?" ":"] @prepend_space @append_space)
+(field ":" @append_space)
+(field_pattern ":" @append_space)
+"," @append_spaced_softline
+
+; ---- space-separated arguments ----
+(type_application argument: _ @prepend_space)
+(type_parameters parameter: _ @prepend_space)
+(instance_declaration argument: _ @prepend_space)
+(derive_declaration argument: _ @prepend_space)
+(type_declaration name: _ @prepend_space)
+(alias_declaration name: _ @prepend_space)
+[(interface_body) (instance_body)] @prepend_space
+(explicit_where ")" @append_space)
+(if_expression ")" @append_space)
+
+; ---- braces ----
+(block "{" @append_spaced_softline @append_indent_start
+       "}" @prepend_spaced_softline @prepend_indent_end)
+(record "{" @append_spaced_softline @append_indent_start
+        "}" @prepend_spaced_softline @prepend_indent_end)
+(record_type "{" @append_spaced_softline @append_indent_start
+             "}" @prepend_spaced_softline @prepend_indent_end)
+(record_pattern "{" @append_spaced_softline @append_indent_start
+                "}" @prepend_spaced_softline @prepend_indent_end)
+(import_list "{" @append_spaced_softline @append_indent_start
+             "}" @prepend_spaced_softline @prepend_indent_end)
+(interface_body "{" @append_spaced_softline @append_indent_start
+                "}" @prepend_spaced_softline @prepend_indent_end)
+(instance_body "{" @append_spaced_softline @append_indent_start
+               "}" @prepend_spaced_softline @prepend_indent_end)
+(do_expression "{" @append_spaced_softline @append_indent_start
+               "}" @prepend_spaced_softline @prepend_indent_end)
+(implicit_where "{" @append_spaced_softline @append_indent_start
+                "}" @prepend_spaced_softline @prepend_indent_end)
+(explicit_where "{" @append_spaced_softline @append_indent_start
+                "}" @prepend_spaced_softline @prepend_indent_end)
+(record "{" @append_antispace . "}")
+
+; ---- brackets and parentheses ----
+(application "(" @append_empty_softline @append_indent_start
+             ")" @prepend_empty_softline @prepend_indent_end)
+(list "[" @append_empty_softline @append_indent_start
+      "]" @prepend_empty_softline @prepend_indent_end)
+(tuple "#[" @append_empty_softline @append_indent_start
+       "]" @prepend_empty_softline @prepend_indent_end)
+
+; ---- current target blocks ----
+(target_block target: _ @append_hardline)
+(target_block (_) @prepend_input_softline)
+

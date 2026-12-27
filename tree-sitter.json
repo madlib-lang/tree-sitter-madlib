@@ -9,7 +9,9 @@
       "file-types": ["mad"],
       "injection-regex": "^madlib$",
       "class-name": "TreeSitterMadlib",
-      "external-files": ["src/scanner.c"]
+      "external-files": ["src/scanner.c"],
+      "highlights": "queries/highlights.scm",
+      "tags": "queries/tags.scm"
     }
   ],
   "metadata": {

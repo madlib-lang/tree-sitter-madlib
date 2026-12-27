@@ -1,5 +1,59 @@
 ---
 triple:          'arm64-apple-darwin'
 binary-path:     '/Users/brekk/madness/tree-sitter-madlib/madlib.dylib'
-relocations:     []
+relocations:
+  - { offset: 0x26, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib, symObjAddr: 0x0, symBinAddr: 0x430, symSize: 0xC }
+  - { offset: 0x45, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib, symObjAddr: 0x0, symBinAddr: 0x430, symSize: 0xC }
+  - { offset: 0x4D, size: 0x8, addend: 0x0, symName: _ts_lex, symObjAddr: 0xC, symBinAddr: 0x43C, symSize: 0x3708 }
+  - { offset: 0x73, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib.language, symObjAddr: 0x4AD8, symBinAddr: 0x20000, symSize: 0x0 }
+  - { offset: 0x796, size: 0x8, addend: 0x0, symName: _ts_parse_table, symObjAddr: 0x18F12, symBinAddr: 0x18EDA, symSize: 0x0 }
+  - { offset: 0x7BE, size: 0x8, addend: 0x0, symName: _ts_small_parse_table, symObjAddr: 0x5218, symBinAddr: 0x51E0, symSize: 0x0 }
+  - { offset: 0x7E1, size: 0x8, addend: 0x0, symName: _ts_small_parse_table_map, symObjAddr: 0x15F58, symBinAddr: 0x15F20, symSize: 0x0 }
+  - { offset: 0x804, size: 0x8, addend: 0x0, symName: _ts_parse_actions, symObjAddr: 0x1AAA2, symBinAddr: 0x1AA6A, symSize: 0x0 }
+  - { offset: 0x826, size: 0x8, addend: 0x0, symName: _ts_symbol_names, symObjAddr: 0x4BF8, symBinAddr: 0x20120, symSize: 0x0 }
+  - { offset: 0x848, size: 0x8, addend: 0x0, symName: _ts_field_names, symObjAddr: 0x5138, symBinAddr: 0x20660, symSize: 0x0 }
+  - { offset: 0x86A, size: 0x8, addend: 0x0, symName: _ts_field_map_slices, symObjAddr: 0x16C34, symBinAddr: 0x16BFC, symSize: 0x0 }
+  - { offset: 0x88C, size: 0x8, addend: 0x0, symName: _ts_field_map_entries, symObjAddr: 0x16CDC, symBinAddr: 0x16CA4, symSize: 0x0 }
+  - { offset: 0x8AE, size: 0x8, addend: 0x0, symName: _ts_symbol_metadata, symObjAddr: 0x1F022, symBinAddr: 0x1EFEA, symSize: 0x0 }
+  - { offset: 0x8D0, size: 0x8, addend: 0x0, symName: _ts_symbol_map, symObjAddr: 0x16E28, symBinAddr: 0x16DF0, symSize: 0x0 }
+  - { offset: 0x8F2, size: 0x8, addend: 0x0, symName: _ts_non_terminal_alias_map, symObjAddr: 0x16F78, symBinAddr: 0x16F40, symSize: 0x0 }
+  - { offset: 0x914, size: 0x8, addend: 0x0, symName: _ts_alias_sequences, symObjAddr: 0x16F7A, symBinAddr: 0x16F42, symSize: 0x0 }
+  - { offset: 0x93C, size: 0x8, addend: 0x0, symName: _ts_lex_modes, symObjAddr: 0x1721A, symBinAddr: 0x171E2, symSize: 0x0 }
+  - { offset: 0x952, size: 0x8, addend: 0x0, symName: _ts_lex, symObjAddr: 0xC, symBinAddr: 0x43C, symSize: 0x3708 }
+  - { offset: 0x97E, size: 0x8, addend: 0x0, symName: _ts_lex.map, symObjAddr: 0x1F21A, symBinAddr: 0x1F1E2, symSize: 0x0 }
+  - { offset: 0x994, size: 0x8, addend: 0x0, symName: _ts_lex.map.193, symObjAddr: 0x1F286, symBinAddr: 0x1F24E, symSize: 0x0 }
+  - { offset: 0x9AA, size: 0x8, addend: 0x0, symName: _ts_lex.map.194, symObjAddr: 0x1F2EE, symBinAddr: 0x1F2B6, symSize: 0x0 }
+  - { offset: 0x9C0, size: 0x8, addend: 0x0, symName: _ts_lex.map.195, symObjAddr: 0x1F356, symBinAddr: 0x1F31E, symSize: 0x0 }
+  - { offset: 0x9D6, size: 0x8, addend: 0x0, symName: _ts_lex.map.196, symObjAddr: 0x1F3B2, symBinAddr: 0x1F37A, symSize: 0x0 }
+  - { offset: 0x9EC, size: 0x8, addend: 0x0, symName: _ts_lex.map.197, symObjAddr: 0x1F40E, symBinAddr: 0x1F3D6, symSize: 0x0 }
+  - { offset: 0xA02, size: 0x8, addend: 0x0, symName: _ts_lex.map.198, symObjAddr: 0x1F452, symBinAddr: 0x1F41A, symSize: 0x0 }
+  - { offset: 0xA18, size: 0x8, addend: 0x0, symName: _ts_lex.map.199, symObjAddr: 0x1F496, symBinAddr: 0x1F45E, symSize: 0x0 }
+  - { offset: 0xA2E, size: 0x8, addend: 0x0, symName: _ts_lex.map.200, symObjAddr: 0x1F4CA, symBinAddr: 0x1F492, symSize: 0x0 }
+  - { offset: 0xA44, size: 0x8, addend: 0x0, symName: _ts_lex.map.201, symObjAddr: 0x1F51A, symBinAddr: 0x1F4E2, symSize: 0x0 }
+  - { offset: 0xA5A, size: 0x8, addend: 0x0, symName: _ts_lex.map.202, symObjAddr: 0x1F566, symBinAddr: 0x1F52E, symSize: 0x0 }
+  - { offset: 0xA70, size: 0x8, addend: 0x0, symName: _ts_lex.map.203, symObjAddr: 0x1F5A2, symBinAddr: 0x1F56A, symSize: 0x0 }
+  - { offset: 0xA86, size: 0x8, addend: 0x0, symName: _ts_lex.map.204, symObjAddr: 0x1F5DA, symBinAddr: 0x1F5A2, symSize: 0x0 }
+  - { offset: 0xA9C, size: 0x8, addend: 0x0, symName: _ts_lex.map.205, symObjAddr: 0x1F642, symBinAddr: 0x1F60A, symSize: 0x0 }
+  - { offset: 0xD66, size: 0x8, addend: 0x0, symName: _ts_lex_keywords, symObjAddr: 0x3910, symBinAddr: 0x3D40, symSize: 0x10A0 }
+  - { offset: 0xD92, size: 0x8, addend: 0x0, symName: _ts_lex_keywords.map, symObjAddr: 0x1F68A, symBinAddr: 0x1F652, symSize: 0x0 }
+  - { offset: 0xE50, size: 0x8, addend: 0x0, symName: _ts_external_scanner_states, symObjAddr: 0x185E2, symBinAddr: 0x185AA, symSize: 0x0 }
+  - { offset: 0xE78, size: 0x8, addend: 0x0, symName: _ts_external_scanner_symbol_map, symObjAddr: 0x185E4, symBinAddr: 0x185AC, symSize: 0x0 }
+  - { offset: 0xE9A, size: 0x8, addend: 0x0, symName: _ts_primary_state_ids, symObjAddr: 0x185E6, symBinAddr: 0x185AE, symSize: 0x0 }
+  - { offset: 0xEBD, size: 0x8, addend: 0x0, symName: _ts_supertype_symbols, symObjAddr: 0x18C7E, symBinAddr: 0x18C46, symSize: 0x0 }
+  - { offset: 0xEDF, size: 0x8, addend: 0x0, symName: _ts_supertype_map_slices, symObjAddr: 0x18C86, symBinAddr: 0x18C4E, symSize: 0x0 }
+  - { offset: 0xF01, size: 0x8, addend: 0x0, symName: _ts_supertype_map_entries, symObjAddr: 0x18EA2, symBinAddr: 0x18E6A, symSize: 0x0 }
+  - { offset: 0xF41, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib_external_scanner_create, symObjAddr: 0x0, symBinAddr: 0x4F08, symSize: 0x8 }
+  - { offset: 0xF5A, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib_external_scanner_create, symObjAddr: 0x0, symBinAddr: 0x4F08, symSize: 0x8 }
+  - { offset: 0xF62, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib_external_scanner_destroy, symObjAddr: 0x8, symBinAddr: 0x4F10, symSize: 0x10 }
+  - { offset: 0xF7A, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib_external_scanner_destroy, symObjAddr: 0x8, symBinAddr: 0x4F10, symSize: 0x10 }
+  - { offset: 0xF82, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib_external_scanner_serialize, symObjAddr: 0x18, symBinAddr: 0x4F20, symSize: 0x18 }
+  - { offset: 0xFA5, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib_external_scanner_serialize, symObjAddr: 0x18, symBinAddr: 0x4F20, symSize: 0x18 }
+  - { offset: 0xFAD, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib_external_scanner_deserialize, symObjAddr: 0x30, symBinAddr: 0x4F38, symSize: 0x18 }
+  - { offset: 0xFE2, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib_external_scanner_deserialize, symObjAddr: 0x30, symBinAddr: 0x4F38, symSize: 0x18 }
+  - { offset: 0xFEA, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib_external_scanner_scan, symObjAddr: 0x48, symBinAddr: 0x4F50, symSize: 0x140 }
+  - { offset: 0x1029, size: 0x8, addend: 0x0, symName: _tree_sitter_madlib_external_scanner_scan, symObjAddr: 0x48, symBinAddr: 0x4F50, symSize: 0x140 }
+  - { offset: 0x1031, size: 0x8, addend: 0x0, symName: _is_space, symObjAddr: 0x188, symBinAddr: 0x5090, symSize: 0x8C }
+  - { offset: 0x1081, size: 0x8, addend: 0x0, symName: _is_space, symObjAddr: 0x188, symBinAddr: 0x5090, symSize: 0x8C }
+  - { offset: 0x1089, size: 0x8, addend: 0x0, symName: _starts_continuation, symObjAddr: 0x214, symBinAddr: 0x511C, symSize: 0xC4 }
+  - { offset: 0x10AF, size: 0x8, addend: 0x0, symName: _starts_continuation, symObjAddr: 0x214, symBinAddr: 0x511C, symSize: 0xC4 }
 ...
