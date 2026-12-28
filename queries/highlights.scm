@@ -15,10 +15,11 @@
 (interpolation "${" @punctuation.special "}" @punctuation.special)
 
 ; keywords
-["where" "do" "alias" "interface" "instance" "derive" "extern" "export" "type"] @keyword
+["where" "do" "alias" "interface" "instance" "derive" "extern" "export" "type" "while" "typeof"] @keyword
 ["if" "else"] @keyword.conditional
 "return" @keyword.return
 ["import" "from"] @keyword.import
+; (while_expression) @keyword.repeat
 ; ["#iftarget" "#elseif" "#endif"] @keyword.directive
 (iftarget_directive) @keyword.directive
 (elseif_directive) @keyword.directive
@@ -26,11 +27,12 @@
 
 ; operators and punctuation
 ["||" "&&" "??" "==" "!=" "<" "<=" ">" ">=" "++" "+" "-" "*" "/" "%" "!"
- "=" ":=" "::" "=>" "->" "<-" "?" ":" "|" "..."] @operator
+ "=" ":=" "::" "=>" "->" "<-" "?" ":" "|" "..." "?." "|>" "<<" ">>>" ">>" "^" ] @operator
 ["(" ")" "{" "}" "[" "]" "#["] @punctuation.bracket
 ["," "."] @punctuation.delimiter
 (placeholder) @variable.builtin
 (gap) @variable.builtin
+
 
 ; types (general rule first, specific rules below)
 (type_identifier) @type
@@ -72,4 +74,9 @@
 (access_shorthand field: (identifier) @property)
 (record_type (type_annotation name: (identifier) @property))
 (assignment name: (type_identifier) @constant)
+
+(jsx_element name: (_) @tag)
+(jsx_element close_name: (_) @tag)
+(jsx_attribute name: (_) @tag.attribute)
+(jsx_element ["<" ">" "/"] @tag.delimiter)
 

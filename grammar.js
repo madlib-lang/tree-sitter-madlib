@@ -41,7 +41,7 @@ module.exports = grammar({
 
   extras: ($) => [/[ \t\r\f\v\n]/, $.line_comment, $.block_comment],
 
-  externals: ($) => [$._newline],
+  externals: ($) => [$._newline, $._chain_dot],
 
   word: ($) => $.identifier,
 
@@ -68,11 +68,20 @@ module.exports = grammar({
         optional($._newlines),
         optional(
           seq(
-            $._top_level,
-            repeat(seq($._newlines, $._top_level)),
+            choice($._top_level, $._joined_declarations),
+            repeat(
+              seq($._newlines, choice($._top_level, $._joined_declarations)),
+            ),
             optional($._newlines),
           ),
         ),
+      ),
+
+    // `} interface` or `} instance` with no newline between
+    _joined_declarations: ($) =>
+      seq(
+        choice($.interface_declaration, $.instance_declaration),
+        repeat1(choice($.interface_declaration, $.instance_declaration)),
       ),
 
     _newlines: ($) => repeat1($._newline),
@@ -118,6 +127,8 @@ module.exports = grammar({
       ),
     // test("…", () => …)  at top level, pervasive in .spec.mad
     expression_statement: ($) => $._expression,
+    typeof_expression: ($) =>
+      prec(PREC.unary, seq("typeof", field("argument", $._expression))),
 
     _declaration: ($) =>
       choice(
@@ -324,6 +335,9 @@ module.exports = grammar({
         $.annotated_expression,
         $.dictionary,
         $.index_access,
+        $.while_expression,
+        $.typeof_expression,
+        $.jsx_element,
       ),
 
     parenthesized_expression: ($) => seq("(", $._expression, ")"),
@@ -400,6 +414,17 @@ module.exports = grammar({
           ":",
           field("alternative", $._expression),
         ),
+      ),
+    while_expression: ($) =>
+      seq(
+        "while",
+        "(",
+        optional($._newlines),
+        field("condition", $._expression),
+        optional($._newlines),
+        ")",
+        optional($._newlines),
+        field("body", choice($.block, $._expression)),
       ),
 
     where_arm: ($) =>
@@ -479,7 +504,8 @@ module.exports = grammar({
         PREC.postfix,
         seq(
           $._expression,
-          token.immediate("."),
+          choice(token.immediate("."), alias($._chain_dot, "."), "?."),
+
           field("field", choice($.identifier, $.type_identifier)),
         ),
       ),
@@ -489,11 +515,6 @@ module.exports = grammar({
     // `{}` is covered here rather than by a separate `unit` rule -- a dedicated
     // token would win the longest-match race and break every empty record/block.
 
-    record: ($) =>
-      prec.dynamic(
-        -1,
-        seq("{", commaList(choice($.field, $.spread, $.identifier)), "}"),
-      ),
     record_type: ($) =>
       seq(
         "{",
@@ -508,20 +529,82 @@ module.exports = grammar({
         ),
         "}",
       ),
+
+    record: ($) =>
+      prec.dynamic(
+        -1,
+        seq(
+          "{",
+          optional($._newlines),
+          commaList(choice($.field, $.spread, $.identifier)),
+          "}",
+        ),
+      ),
+
     record_pattern: ($) =>
       seq(
         "{",
+        optional($._newlines),
         commaList(choice($.field_pattern, $.identifier, $.spread_pattern)),
         "}",
       ),
 
     field: ($) =>
-      seq(field("name", $.identifier), ":", field("value", $._expression)),
+      seq(
+        field("name", choice($.identifier, $.type_identifier)),
+        ":",
+        field("value", $._expression),
+      ),
+
+    field_pattern: ($) =>
+      seq(
+        field("name", choice($.identifier, $.type_identifier)),
+        ":",
+        field("pattern", $._pattern),
+      ),
+
     spread: ($) => seq("...", $._expression),
 
     tuple: ($) => seq("#[", commaList($._expression), "]"),
     tuple_type: ($) => seq("#[", commaList($._type), "]"),
     tuple_pattern: ($) => seq("#[", commaList($._pattern), "]"),
+
+    jsx_element: ($) =>
+      seq(
+        "<",
+        field("name", $._jsx_name),
+        repeat($.jsx_attribute),
+        choice(
+          seq("/", ">"),
+          seq(
+            ">",
+            repeat($._jsx_child),
+            "<",
+            "/",
+            field("close_name", $._jsx_name),
+            ">",
+          ),
+        ),
+      ),
+
+    _jsx_name: ($) => choice($.identifier, $.type_identifier),
+
+    jsx_attribute: ($) =>
+      choice(
+        seq("{", $.spread, "}"),
+        seq(
+          field("name", $._jsx_name),
+          optional(
+            seq("=", field("value", choice($.string, $.jsx_expression))),
+          ),
+        ),
+      ),
+
+    jsx_expression: ($) => seq("{", choice($._expression, $.spread), "}"),
+
+    _jsx_child: ($) => choice($.jsx_element, $.jsx_expression, $.jsx_text),
+
+    jsx_text: (_) => token(prec(-1, /[^{<>\s]([^{<>\n]*[^{<>\s])?/)),
 
     // ---------- patterns ----------
     _pattern: ($) =>
@@ -555,12 +638,19 @@ module.exports = grammar({
         ")",
       ),
 
-    field_pattern: ($) =>
-      seq(field("name", $.identifier), ":", field("pattern", $._pattern)),
     spread_pattern: ($) => seq("...", $._pattern),
-    list: ($) => seq("[", commaList(choice($._expression, $.spread)), "]"),
+    // list: ($) => seq("[", commaList(choice($._expression, $.spread)), "]"),
+    // list_pattern: ($) =>
+    // seq("[", commaList(choice($._pattern, $.spread_pattern)), "]"),
+    list: ($) =>
+      seq("[", choice(",", commaList(choice($._expression, $.spread))), "]"),
+
     list_pattern: ($) =>
-      seq("[", commaList(choice($._pattern, $.spread_pattern)), "]"),
+      seq(
+        "[",
+        choice(",", commaList(choice($._pattern, $.spread_pattern))),
+        "]",
+      ),
 
     // ---------- FFI ----------
 
@@ -572,7 +662,8 @@ module.exports = grammar({
     // number: (_) => /-?\d+(\.\d+)?([eE][+-]?\d+)?/,
     number: (_) => /\d+_b|-?\d+_s|-?\d+(\.\d+)?_f|-?\d+(\.\d+)?/,
     boolean: (_) => choice("true", "false"),
-    char: (_) => /'([^'\\]|\\.)'/,
+    char: (_) => /'([^'\\]|\\u\{[0-9a-fA-F]+\}|\\.)'/,
+
     string: (_) => /"([^"\\]|\\.)*"/,
 
     template_string: ($) =>
@@ -581,7 +672,8 @@ module.exports = grammar({
         repeat(choice($.template_chars, $.escape_sequence, $.interpolation)),
         "`",
       ),
-    template_chars: (_) => token.immediate(/[^`$\\]+/),
+    template_chars: (_) => token.immediate(prec(1, /[^`$\\]+/)),
+
     escape_sequence: (_) => token.immediate(/\\./),
     interpolation: ($) => seq("${", $._expression, "}"),
 

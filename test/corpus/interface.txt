@@ -49,3 +49,40 @@ interface Foldable f {
                 (identifier)
                 (identifier))
               (identifier))))))))
+
+==================
+interface with overlapped definitions
+==================
+
+interface Semigroup a {
+  assoc :: a -> a -> a
+} interface Semigroup a => Monoid a {
+  mempty :: a
+}
+
+---------------------
+(source_file
+  (interface_declaration
+    (type_identifier)
+    (type_parameters
+      (identifier))
+    (interface_body
+      (type_annotation
+        (identifier)
+        (function_type
+          (identifier)
+          (function_type
+            (identifier)
+            (identifier))))))
+  (interface_declaration
+    (type_constraints
+      (type_application
+        (type_identifier)
+        (identifier)))
+    (type_identifier)
+    (type_parameters
+      (identifier))
+    (interface_body
+      (type_annotation
+        (identifier)
+        (identifier)))))

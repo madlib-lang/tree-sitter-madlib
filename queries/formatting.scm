@@ -1,7 +1,6 @@
 [(string) (template_string) (foreign_fence) (line_comment) (block_comment)] @leaf
 
 (source_file (_) @allow_blank_line_before)
-(source_file (_) @append_hardline)
 
 (assignment "=" @prepend_space @append_space)
 
@@ -22,7 +21,7 @@
 
 ; ---- keywords ----
 ["import" "type" "alias" "interface" "instance" "derive" "export"
- "extern" "return" "if" "where" "do" "#iftarget" "#elseif"] @append_space
+ "extern" "return" "if" "where" "do" "#iftarget" "#elseif" "while"] @append_space
 ["from" "else"] @prepend_space @append_space
 
 ; ---- operators ----
@@ -35,6 +34,8 @@
 (field ":" @append_space)
 (field_pattern ":" @append_space)
 "," @append_spaced_softline
+(access "." @prepend_empty_softline)
+(typeof_expression "typeof" @append_space)
 
 ; indent where-arm bodies (blocks are left out, they indent themselves)
 (where_arm
@@ -71,10 +72,12 @@
                 "}" @prepend_spaced_softline @prepend_indent_end)
 (import_list "{" @append_spaced_softline @append_indent_start
              "}" @prepend_spaced_softline @prepend_indent_end)
+
 (interface_body "{" @append_hardline @append_indent_start
-                "}" @prepend_hardline @prepend_indent_end)
+                "}" @prepend_hardline @prepend_indent_end @append_hardline)
 (instance_body "{" @append_hardline @append_indent_start
-               "}" @prepend_hardline @prepend_indent_end)
+               "}" @prepend_hardline @prepend_indent_end @append_hardline)
+
 (do_expression "{" @append_hardline @append_indent_start
                "}" @prepend_hardline @prepend_indent_end)
 (implicit_where "{" @append_hardline @append_indent_start
@@ -97,4 +100,14 @@
 (dictionary "{{" @append_antispace . "}")
 (dictionary_item ":" @append_space)
 
+
+; ---- while ----
+(while_expression ")" @append_space)
+
+(access "?." @prepend_empty_softline)
+
+; ---- jsx ----
+(jsx_text) @leaf
+(jsx_attribute) @prepend_spaced_softline
+(jsx_element "/" @prepend_space)
 

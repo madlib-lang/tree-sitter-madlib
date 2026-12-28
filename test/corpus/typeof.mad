@@ -1,0 +1,12 @@
+==================
+typeof unary call
+==================
+
+typeof 7
+
+---------------------
+
+(source_file
+  (expression_statement
+    (typeof_expression
+      (number))))

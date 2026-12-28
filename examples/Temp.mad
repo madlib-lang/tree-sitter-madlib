@@ -1,9 +1,20 @@
 import Array from "Array"
 import IO from "IO"
+import String from "String"
+
+A = (props) => {
+  return "(" ++ String.join(", ", props.children) ++ ")"
+}
+
 
 main = () => {
-  c = 3
-  a = Array.fromList([{c}])
-  x = a[0].c
-  IO.pTrace("XXX", x)
+  r = { x: "yes"}
+  y = "test"
+  f = () => { return y }
+  g = () => {
+    { x } = r
+
+return <A>{x}</A>
+  }
+  IO.pTrace("GGG", g())
 }

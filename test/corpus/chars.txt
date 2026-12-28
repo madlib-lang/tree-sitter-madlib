@@ -1,0 +1,38 @@
+==================
+char
+==================
+
+a = 'a'
+
+---------------------
+
+(source_file
+  (assignment
+    (identifier)
+    (char)))
+
+==================
+char with escape
+==================
+
+a = '\n'
+
+---------------------
+
+(source_file
+  (assignment
+    (identifier)
+    (char)))
+
+==================
+char with u escape
+==================
+
+a = '\u{1f210}'
+
+---------------------
+
+(source_file
+  (assignment
+    (identifier)
+    (char)))

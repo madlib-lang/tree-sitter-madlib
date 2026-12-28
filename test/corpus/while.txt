@@ -1,0 +1,28 @@
+==================
+while expressions do be incrementing though
+==================
+
+f = () => {
+  while(i < 3) do {
+    i := i + 1
+  }
+}
+
+---------------------
+
+(source_file
+  (assignment
+    (identifier)
+    (abstraction
+      (parameters)
+      (block
+        (while_expression
+          (binary_expression
+            (identifier)
+            (number))
+          (do_expression
+            (mutation
+              (identifier)
+              (binary_expression
+                (identifier)
+                (number)))))))))

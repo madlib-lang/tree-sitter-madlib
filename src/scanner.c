@@ -1,6 +1,7 @@
 #include "tree_sitter/parser.h"
+#include <wctype.h>
 
-enum TokenType { NEWLINE };
+enum TokenType { NEWLINE, CHAIN_DOT };
 
 void *tree_sitter_madlib_external_scanner_create(void) { return NULL; }
 void tree_sitter_madlib_external_scanner_destroy(void *payload) {}
@@ -52,7 +53,8 @@ static bool starts_continuation(int32_t c) {
 }
 
 bool tree_sitter_madlib_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
-  if (!valid_symbols[NEWLINE]) return false;
+  if (!valid_symbols[NEWLINE] && !valid_symbols[CHAIN_DOT]) return false;
+
 
   bool saw_newline = false;
   for (;;) {
@@ -67,9 +69,23 @@ bool tree_sitter_madlib_external_scanner_scan(void *payload, TSLexer *lexer, con
   }
 
   if (!saw_newline) return false;
+  if (lexer->lookahead == '.' && valid_symbols[CHAIN_DOT]) {
+    lexer->advance(lexer, false);
+    if (lexer->lookahead == '.') return false;  // `...` spread
+    lexer->mark_end(lexer);
+    lexer->result_symbol = CHAIN_DOT;
+    return true;
+  }
+  if (!valid_symbols[NEWLINE]) return false;
+
   lexer->mark_end(lexer);  // the token ends before any comments
   if (!skip_trivia(lexer)) return false;
-  if (starts_continuation(lexer->lookahead)) return false;
+  if (lexer->lookahead == '<') {
+  lexer->advance(lexer, false);
+  if (!iswalpha(lexer->lookahead)) return false;  // <, <=, <<, <|>, </
+} else if (starts_continuation(lexer->lookahead)) {
+  return false;
+}
   lexer->result_symbol = NEWLINE;
   return true;
 
