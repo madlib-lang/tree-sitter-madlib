@@ -1,0 +1,17 @@
+==================
+derive Json
+==================
+
+import Json from "Json"
+derive Json { xs }
+
+---------------------
+(source_file
+  (import_declaration
+    (import_module_declaration
+      (namespace
+        (type_identifier))
+      (string)))
+  (derive_declaration
+    (type_identifier)
+    (identifier)))

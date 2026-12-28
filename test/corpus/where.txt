@@ -1,0 +1,64 @@
+==================
+where Maybe
+==================
+import Maybe from "Maybe"
+
+or = (def, x) => where (x) {
+  Maybe.Just(y) => y
+  Maybe.Nothing => def
+}
+
+---------------------
+(source_file
+  (import_declaration
+    (import_module_declaration
+      (namespace
+        (type_identifier))
+      (string)))
+  (assignment
+    (identifier)
+    (abstraction
+      (parameters
+        (identifier)
+        (identifier))
+      (where_expression
+        (explicit_where
+          (identifier)
+          (where_arm
+            (constructor_pattern
+              (qualified_constructor
+                (type_identifier)
+                (type_identifier))
+              (identifier))
+            (identifier))
+          (where_arm
+            (qualified_constructor
+              (type_identifier)
+              (type_identifier))
+            (identifier)))))))
+
+==================
+where Maybe
+==================
+import Maybe from "Maybe"
+
+or = where { Maybe.Just(y) => y }
+
+---------------------
+(source_file
+  (import_declaration
+    (import_module_declaration
+      (namespace
+        (type_identifier))
+      (string)))
+  (assignment
+    (identifier)
+    (where_expression
+      (implicit_where
+        (where_arm
+          (constructor_pattern
+            (qualified_constructor
+              (type_identifier)
+              (type_identifier))
+            (identifier))
+          (identifier))))))

@@ -12,7 +12,6 @@
   (explicit_where)
   (do_expression)
   (type_declaration)
-  (target_block)
   (template_string)
   (foreign_fence)
   (block_comment)

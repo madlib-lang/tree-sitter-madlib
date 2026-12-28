@@ -19,7 +19,10 @@
 ["if" "else"] @keyword.conditional
 "return" @keyword.return
 ["import" "from"] @keyword.import
-["#iftarget" "#elseif" "#endif"] @keyword.directive
+; ["#iftarget" "#elseif" "#endif"] @keyword.directive
+(iftarget_directive) @keyword.directive
+(elseif_directive) @keyword.directive
+(endif_directive) @keyword.directive
 
 ; operators and punctuation
 ["||" "&&" "??" "==" "!=" "<" "<=" ">" ">=" "++" "+" "-" "*" "/" "%" "!"
@@ -27,7 +30,7 @@
 ["(" ")" "{" "}" "[" "]" "#["] @punctuation.bracket
 ["," "."] @punctuation.delimiter
 (placeholder) @variable.builtin
-(wildcard) @variable.builtin
+(gap) @variable.builtin
 
 ; types (general rule first, specific rules below)
 (type_identifier) @type

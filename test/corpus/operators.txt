@@ -1,0 +1,18 @@
+==================
+operator precedence
+==================
+
+compared = a | b == c ^ 2
+
+---------------------
+
+(source_file
+  (assignment
+    (identifier)
+    (binary_expression
+      (binary_expression
+        (identifier)
+        (binary_expression
+          (identifier)
+          (identifier)))
+      (number))))

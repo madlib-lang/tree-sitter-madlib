@@ -1,0 +1,9 @@
+import Array from "Array"
+import IO from "IO"
+
+main = () => {
+  c = 3
+  a = Array.fromList([{c}])
+  x = a[0].c
+  IO.pTrace("XXX", x)
+}

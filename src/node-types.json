@@ -40,10 +40,6 @@
         "named": true
       },
       {
-        "type": "target_block",
-        "named": true
-      },
-      {
         "type": "type_annotation",
         "named": true
       },
@@ -90,6 +86,10 @@
         "named": true
       },
       {
+        "type": "dictionary",
+        "named": true
+      },
+      {
         "type": "do_expression",
         "named": true
       },
@@ -107,6 +107,10 @@
       },
       {
         "type": "if_expression",
+        "named": true
+      },
+      {
+        "type": "index_access",
         "named": true
       },
       {
@@ -176,6 +180,10 @@
         "named": true
       },
       {
+        "type": "gap",
+        "named": true
+      },
+      {
         "type": "identifier",
         "named": true
       },
@@ -185,6 +193,10 @@
       },
       {
         "type": "number",
+        "named": true
+      },
+      {
+        "type": "qualified_constructor",
         "named": true
       },
       {
@@ -201,10 +213,6 @@
       },
       {
         "type": "type_identifier",
-        "named": true
-      },
-      {
-        "type": "wildcard",
         "named": true
       }
     ]
@@ -261,6 +269,10 @@
           },
           {
             "type": "block",
+            "named": true
+          },
+          {
+            "type": "mutation",
             "named": true
           }
         ]
@@ -432,6 +444,10 @@
             "named": true
           },
           {
+            "type": "tuple_pattern",
+            "named": true
+          },
+          {
             "type": "type_identifier",
             "named": true
           }
@@ -516,6 +532,10 @@
             "named": false
           },
           {
+            "type": "<>",
+            "named": false
+          },
+          {
             "type": "<|>",
             "named": false
           },
@@ -552,6 +572,10 @@
             "named": false
           },
           {
+            "type": "|>",
+            "named": false
+          },
+          {
             "type": "||",
             "named": false
           }
@@ -578,11 +602,11 @@
         "required": true,
         "types": [
           {
-            "type": "identifier",
+            "type": "gap",
             "named": true
           },
           {
-            "type": "wildcard",
+            "type": "identifier",
             "named": true
           }
         ]
@@ -670,6 +694,10 @@
         "required": true,
         "types": [
           {
+            "type": "qualified_constructor",
+            "named": true
+          },
+          {
             "type": "type_identifier",
             "named": true
           }
@@ -692,31 +720,25 @@
     "named": true,
     "fields": {
       "argument": {
-        "multiple": true,
-        "required": true,
+        "multiple": false,
+        "required": false,
         "types": [
           {
             "type": "identifier",
             "named": true
           },
           {
-            "type": "parenthesized_type",
-            "named": true
-          },
-          {
-            "type": "qualified_type",
-            "named": true
-          },
-          {
-            "type": "record_type",
-            "named": true
-          },
-          {
-            "type": "tuple_type",
-            "named": true
-          },
-          {
             "type": "type_identifier",
+            "named": true
+          }
+        ]
+      },
+      "field": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
             "named": true
           }
         ]
@@ -727,6 +749,47 @@
         "types": [
           {
             "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "dictionary",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "dictionary_item",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "dictionary_item",
+    "named": true,
+    "fields": {
+      "key": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
             "named": true
           }
         ]
@@ -766,6 +829,22 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "elseif_directive",
+    "named": true,
+    "fields": {
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "target_name",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1003,6 +1082,22 @@
     }
   },
   {
+    "type": "iftarget_directive",
+    "named": true,
+    "fields": {
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "target_name",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "implicit_where",
     "named": true,
     "fields": {},
@@ -1105,6 +1200,32 @@
         "types": [
           {
             "type": "import_list",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "index_access",
+    "named": true,
+    "fields": {
+      "index": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
+            "named": true
+          }
+        ]
+      },
+      "object": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "_expression",
             "named": true
           }
         ]
@@ -1315,7 +1436,15 @@
         "required": true,
         "types": [
           {
+            "type": "access",
+            "named": true
+          },
+          {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "index_access",
             "named": true
           },
           {
@@ -1364,7 +1493,19 @@
       "required": false,
       "types": [
         {
-          "type": "_pattern",
+          "type": "gap",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "record_pattern",
+          "named": true
+        },
+        {
+          "type": "tuple_pattern",
           "named": true
         }
       ]
@@ -1398,6 +1539,36 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "qualified_constructor",
+    "named": true,
+    "fields": {
+      "module": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1518,6 +1689,18 @@
         {
           "type": "_declaration",
           "named": true
+        },
+        {
+          "type": "elseif_directive",
+          "named": true
+        },
+        {
+          "type": "endif_directive",
+          "named": true
+        },
+        {
+          "type": "iftarget_directive",
+          "named": true
         }
       ]
     }
@@ -1553,79 +1736,9 @@
     }
   },
   {
-    "type": "target_alternative",
+    "type": "target_name",
     "named": true,
-    "fields": {
-      "target": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "_declaration",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "target_block",
-    "named": true,
-    "fields": {
-      "target": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    },
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "_declaration",
-          "named": true
-        },
-        {
-          "type": "target_alternative",
-          "named": true
-        },
-        {
-          "type": "target_else",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "target_else",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": false,
-      "types": [
-        {
-          "type": "_declaration",
-          "named": true
-        }
-      ]
-    }
+    "fields": {}
   },
   {
     "type": "template_string",
@@ -1901,6 +2014,10 @@
       "required": true,
       "types": [
         {
+          "type": "identifier",
+          "named": true
+        },
+        {
           "type": "type_identifier",
           "named": true
         }
@@ -2003,15 +2120,7 @@
     "named": false
   },
   {
-    "type": "#else",
-    "named": false
-  },
-  {
     "type": "#elseif",
-    "named": false
-  },
-  {
-    "type": "#endif",
     "named": false
   },
   {
@@ -2107,6 +2216,10 @@
     "named": false
   },
   {
+    "type": "<>",
+    "named": false
+  },
+  {
     "type": "<|>",
     "named": false
   },
@@ -2188,6 +2301,10 @@
     "named": false
   },
   {
+    "type": "endif_directive",
+    "named": true
+  },
+  {
     "type": "escape_sequence",
     "named": true
   },
@@ -2212,6 +2329,10 @@
     "named": false
   },
   {
+    "type": "gap",
+    "named": true
+  },
+  {
     "type": "identifier",
     "named": true
   },
@@ -2232,9 +2353,17 @@
     "named": false
   },
   {
+    "type": "js",
+    "named": false
+  },
+  {
     "type": "line_comment",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "llvm",
+    "named": false
   },
   {
     "type": "number",
@@ -2273,15 +2402,19 @@
     "named": false
   },
   {
-    "type": "wildcard",
-    "named": true
-  },
-  {
     "type": "{",
     "named": false
   },
   {
+    "type": "{{",
+    "named": false
+  },
+  {
     "type": "|",
+    "named": false
+  },
+  {
+    "type": "|>",
     "named": false
   },
   {

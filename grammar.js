@@ -3,29 +3,24 @@
 
 const PREC = {
   ternary: 1,
-  or: 2,
-  and: 3,
-  nullish: 4,
-  equality: 5,
-  relational: 6,
-  concat: 7,
-  additive: 8,
-  multiplicative: 9,
-  unary: 10,
-  access: 11,
-  call: 12,
-  bitwise_shift: 13,
-  bitwise_and: 14,
-  bitwise_xor: 15,
-  bitwise_or: 16,
-  alternative: 17,
+  bitwise: 2, // | & ^ << >> >>>
+  alternative: 3, // <|>
+  pipe: 4, // |>
+  nullish: 5, // ??
+  or: 6, // ||
+  and: 7, // &&
+  comparison: 8, // == != < <= > >=
+  additive: 9, // + - ++ <>
+  multiplicative: 10,
+  unary: 11, // ! - ~
+  postfix: 12, // call, ., ?., [ ]
 };
 
 function braced($, rule) {
   return seq(
     "{",
     optional($._newlines),
-    repeat(seq(rule, optional($._newlines))),
+    optional(seq(rule, repeat(seq($._newlines, rule)), optional($._newlines))),
     "}",
   );
 }
@@ -55,25 +50,31 @@ module.exports = grammar({
   conflicts: ($) => [
     [$.record, $.block],
     [$.type_parameters, $._type_atom],
-    [$.type_application, $._type_atom],
     [$._expression, $._pattern],
     [$._expression, $.constructor_pattern],
     [$.type_constraints, $._type],
     [$.record, $.record_pattern],
     [$.list, $.list_pattern],
     [$.tuple, $.tuple_pattern],
-    [$.interface_body, $.record_type],
-    [$.instance_body, $.record_type],
     [$._expression, $.record],
-    [$.export_type_reference, $.type_declaration],
-    [$.derive_declaration],
-    [$.constructor],
     [$._type, $.function_type],
+    [$._expression, $.qualified_constructor],
+    [$._expression, $.parameters],
   ],
 
   rules: {
     source_file: ($) =>
-      seq(optional($._newlines), repeat(seq($._declaration, $._newlines))),
+      seq(
+        optional($._newlines),
+        optional(
+          seq(
+            $._top_level,
+            repeat(seq($._newlines, $._top_level)),
+            optional($._newlines),
+          ),
+        ),
+      ),
+
     _newlines: ($) => repeat1($._newline),
     block: ($) => braced($, $._statement),
     interface_body: ($) => braced($, $.type_annotation),
@@ -97,9 +98,24 @@ module.exports = grammar({
       seq(
         "derive",
         field("interface", $.type_identifier),
-        repeat1(field("argument", $._type_atom)),
+        choice(
+          field("argument", choice($.type_identifier, $.identifier)),
+          seq("{", commaSep(field("field", $.identifier)), "}"),
+        ),
       ),
 
+    target_name: (_) => choice("js", "llvm"),
+
+    iftarget_directive: ($) => seq("#iftarget", field("target", $.target_name)),
+    elseif_directive: ($) => seq("#elseif", field("target", $.target_name)),
+    endif_directive: (_) => "#endif",
+    _top_level: ($) =>
+      choice(
+        $._declaration,
+        $.iftarget_directive,
+        $.elseif_directive,
+        $.endif_directive,
+      ),
     // test("…", () => …)  at top level, pervasive in .spec.mad
     expression_statement: ($) => $._expression,
 
@@ -115,7 +131,6 @@ module.exports = grammar({
         $.assignment,
         $.export_declaration,
         $.export_type_reference,
-        $.target_block,
         $.expression_statement,
       ),
     export_declaration: ($) => seq("export", $._declaration),
@@ -191,7 +206,7 @@ module.exports = grammar({
       ),
 
     // Only one spread is legal -- enforce in a lint, not the grammar.
-    type_spread: ($) => seq("...", $.type_identifier),
+    type_spread: ($) => seq("...", choice($.identifier, $.type_identifier)),
 
     // ---------- interfaces ----------
     interface_declaration: ($) =>
@@ -233,7 +248,7 @@ module.exports = grammar({
       ),
 
     type_application: ($) =>
-      prec.left(
+      prec.right(
         seq(
           field(
             "name",
@@ -267,8 +282,14 @@ module.exports = grammar({
       seq(
         field(
           "name",
-          choice($.record_pattern, $.identifier, $.type_identifier),
+          choice(
+            $.record_pattern,
+            $.tuple_pattern,
+            $.identifier,
+            $.type_identifier,
+          ),
         ),
+
         "=",
         field("value", $._expression),
       ),
@@ -301,6 +322,8 @@ module.exports = grammar({
         $.extern_expression,
         $.foreign_fence,
         $.annotated_expression,
+        $.dictionary,
+        $.index_access,
       ),
 
     parenthesized_expression: ($) => seq("(", $._expression, ")"),
@@ -320,10 +343,17 @@ module.exports = grammar({
         seq(
           field("parameters", $.parameters),
           "=>",
-          field("body", choice($.block, $._expression)),
+          field("body", choice($.block, $._expression, $.mutation)),
         ),
       ),
-    parameters: ($) => seq("(", commaList($._pattern), ")"),
+    parameters: ($) =>
+      seq(
+        "(",
+        commaList(
+          choice($.identifier, $.gap, $.record_pattern, $.tuple_pattern),
+        ),
+        ")",
+      ),
 
     _statement: ($) =>
       choice(
@@ -337,7 +367,7 @@ module.exports = grammar({
 
     application: ($) =>
       prec(
-        PREC.call,
+        PREC.postfix,
         seq(
           field("function", $._expression),
           "(",
@@ -380,42 +410,31 @@ module.exports = grammar({
       ),
 
     // do { _ <- Test.assertEquals(a, b) \n return {} }
-    _bind_pattern: ($) => choice($.wildcard, $.identifier),
+    _bind_pattern: ($) => choice($.gap, $.identifier),
     bind: ($) =>
       seq(field("name", $._bind_pattern), "<-", field("value", $._expression)),
 
     binary_expression: ($) =>
       choice(
         ...[
-          ["||", PREC.or],
-          ["&&", PREC.and],
-          ["??", PREC.nullish],
-          ["==", PREC.equality],
-          ["!=", PREC.equality],
-          ["<", PREC.relational],
-          ["<=", PREC.relational],
-          [">", PREC.relational],
-          [">=", PREC.relational],
-          ["++", PREC.concat],
-          ["+", PREC.additive],
-          ["-", PREC.additive],
-          ["*", PREC.multiplicative],
-          ["/", PREC.multiplicative],
-          ["%", PREC.multiplicative],
-          ["<<", PREC.bitwise_shift],
-          [">>", PREC.bitwise_shift],
-          [">>>", PREC.bitwise_shift],
-          ["&", PREC.bitwise_and],
-          ["^", PREC.bitwise_xor],
-          ["|", PREC.bitwise_or],
-          ["<|>", PREC.alternative],
-        ].map(([op, p]) =>
-          prec.left(
-            p,
-            seq(
-              field("left", $._expression),
-              field("operator", op),
-              field("right", $._expression),
+          [PREC.bitwise, ["|", "&", "^", "<<", ">>", ">>>"]],
+          [PREC.alternative, ["<|>"]],
+          [PREC.pipe, ["|>"]],
+          [PREC.nullish, ["??"]],
+          [PREC.or, ["||"]],
+          [PREC.and, ["&&"]],
+          [PREC.comparison, ["==", "!=", "<", "<=", ">", ">="]],
+          [PREC.additive, ["+", "-", "++", "<>"]],
+          [PREC.multiplicative, ["*", "/", "%"]],
+        ].flatMap(([p, ops]) =>
+          ops.map((op) =>
+            prec.left(
+              p,
+              seq(
+                field("left", $._expression),
+                field("operator", op),
+                field("right", $._expression),
+              ),
             ),
           ),
         ),
@@ -428,9 +447,22 @@ module.exports = grammar({
           field("argument", $._expression),
         ),
       ),
+    index_access: ($) =>
+      prec(
+        PREC.postfix,
+        seq(
+          field("object", $._expression),
+          "[",
+          field("index", $._expression),
+          "]",
+        ),
+      ),
     mutation: ($) =>
       seq(
-        field("name", choice($.identifier, $.type_identifier)),
+        field(
+          "name",
+          choice($.identifier, $.type_identifier, $.access, $.index_access),
+        ),
         ":=",
         field("value", $._expression),
       ),
@@ -438,10 +470,13 @@ module.exports = grammar({
     // person.name   vs.   pipe(.name, String.toLower)
     // The access dot is `token.immediate` so it cannot follow whitespace;
     // that is what keeps it distinct from the shorthand.
+    dictionary: ($) => seq("{{", commaList($.dictionary_item), "}", "}"),
 
+    dictionary_item: ($) =>
+      seq(field("key", $._expression), ":", field("value", $._expression)),
     access: ($) =>
       prec(
-        PREC.access,
+        PREC.postfix,
         seq(
           $._expression,
           token.immediate("."),
@@ -460,7 +495,19 @@ module.exports = grammar({
         seq("{", commaList(choice($.field, $.spread, $.identifier)), "}"),
       ),
     record_type: ($) =>
-      seq("{", commaList(choice($.type_annotation, $.type_spread)), "}"),
+      seq(
+        "{",
+        optional(
+          choice(
+            seq(
+              $.type_spread,
+              optional(seq(",", commaList($.type_annotation))),
+            ),
+            seq(commaSep($.type_annotation), optional(",")),
+          ),
+        ),
+        "}",
+      ),
     record_pattern: ($) =>
       seq(
         "{",
@@ -479,9 +526,10 @@ module.exports = grammar({
     // ---------- patterns ----------
     _pattern: ($) =>
       choice(
-        $.wildcard,
+        $.gap,
         $.identifier,
         $.constructor_pattern,
+        $.qualified_constructor,
         $.record_pattern,
         $.list_pattern,
         $.tuple_pattern,
@@ -491,9 +539,21 @@ module.exports = grammar({
         $.boolean,
         $.type_identifier, // singleton variants: Mon, Nothing, LT
       ),
-    wildcard: (_) => "_",
+    gap: (_) => "_",
+    qualified_constructor: ($) =>
+      seq(
+        field("module", choice($.identifier, $.type_identifier)),
+        token.immediate("."),
+        field("name", $.type_identifier),
+      ),
+
     constructor_pattern: ($) =>
-      seq(field("name", $.type_identifier), "(", commaList($._pattern), ")"),
+      seq(
+        field("name", choice($.type_identifier, $.qualified_constructor)),
+        "(",
+        commaList($._pattern),
+        ")",
+      ),
 
     field_pattern: ($) =>
       seq(field("name", $.identifier), ":", field("pattern", $._pattern)),
@@ -504,36 +564,11 @@ module.exports = grammar({
 
     // ---------- FFI ----------
 
-    target_block: ($) =>
-      seq(
-        "#iftarget",
-        field("target", $.identifier),
-        optional($._newlines),
-        repeat(seq($._declaration, optional($._newlines))),
-        repeat($.target_alternative),
-        optional($.target_else),
-        "#endif",
-      ),
-
-    target_alternative: ($) =>
-      seq(
-        "#elseif",
-        field("target", $.identifier),
-        optional($._newlines),
-        repeat(seq($._declaration, optional($._newlines))),
-      ),
-
-    target_else: ($) =>
-      seq(
-        "#else",
-        optional($._newlines),
-        repeat(seq($._declaration, optional($._newlines))),
-      ),
     foreign_fence: (_) => token(seq("#-", /[^-]*(-[^#][^-]*)*/, "-#")),
 
     // ---------- lexical ----------
     identifier: (_) => /[a-z_]\w*/,
-    type_identifier: (_) => /[A-Z]\w*/,
+    type_identifier: (_) => /[A-Z_]\w*/,
     // number: (_) => /-?\d+(\.\d+)?([eE][+-]?\d+)?/,
     number: (_) => /\d+_b|-?\d+_s|-?\d+(\.\d+)?_f|-?\d+(\.\d+)?/,
     boolean: (_) => choice("true", "false"),

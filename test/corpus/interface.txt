@@ -1,0 +1,51 @@
+==================
+interface with multiple definitions
+==================
+
+
+interface Foldable f {
+  foldLeft :: (b -> a -> b) -> b -> f a -> b
+  foldRight :: (a -> b -> b) -> b -> f a -> b
+}
+
+
+---------------------
+
+(source_file
+  (interface_declaration
+    (type_identifier)
+    (type_parameters
+      (identifier))
+    (interface_body
+      (type_annotation
+        (identifier)
+        (function_type
+          (parenthesized_type
+            (function_type
+              (identifier)
+              (function_type
+                (identifier)
+                (identifier))))
+          (function_type
+            (identifier)
+            (function_type
+              (type_application
+                (identifier)
+                (identifier))
+              (identifier)))))
+      (type_annotation
+        (identifier)
+        (function_type
+          (parenthesized_type
+            (function_type
+              (identifier)
+              (function_type
+                (identifier)
+                (identifier))))
+          (function_type
+            (identifier)
+            (function_type
+              (type_application
+                (identifier)
+                (identifier))
+              (identifier))))))))

@@ -197,3 +197,28 @@ export type BinaryStar e a = Star(Wish String String -> Wish e a -> Wish String 
               (type_identifier)
               (type_identifier)
               (identifier))))))))
+
+==================
+ADTS with comments interleaved
+==================
+
+type Alpha = Alfa
+  // beda
+  | Beda
+  // gama
+  | Gama
+
+---------------------
+
+
+(source_file
+  (type_declaration
+    (type_identifier)
+    (constructor
+      (type_identifier))
+    (line_comment)
+    (constructor
+      (type_identifier))
+    (line_comment)
+    (constructor
+      (type_identifier))))

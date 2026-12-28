@@ -52,6 +52,8 @@
 (type_parameters parameter: _ @prepend_space)
 (instance_declaration argument: _ @prepend_space)
 (derive_declaration argument: _ @prepend_space)
+(derive_declaration "{" @prepend_space @append_space)
+(derive_declaration "}" @prepend_space)
 (type_declaration name: _ @prepend_space)
 (alias_declaration name: _ @prepend_space)
 [(interface_body) (instance_body)] @prepend_space
@@ -89,7 +91,10 @@
 (tuple "#[" @append_empty_softline @append_indent_start
        "]" @prepend_empty_softline @prepend_indent_end)
 
-; ---- current target blocks ----
-(target_block target: _ @append_hardline)
-(target_block (_) @prepend_input_softline)
+; ---- dictionary literals ----
+(dictionary "{{" @append_spaced_softline @append_indent_start)
+(dictionary "}" @prepend_spaced_softline @prepend_indent_end . "}")
+(dictionary "{{" @append_antispace . "}")
+(dictionary_item ":" @append_space)
+
 

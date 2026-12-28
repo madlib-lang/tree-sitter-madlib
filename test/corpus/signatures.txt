@@ -38,7 +38,6 @@ x = ((a, b, c) => a / b / c :: Float -> Float -> Float -> Float)
 
 ---------------------
 
-
 (source_file
   (assignment
     (identifier)
@@ -61,7 +60,6 @@ x = ((a, b, c) => a / b / c :: Float -> Float -> Float -> Float)
             (type_identifier)
             (type_identifier)))))))
 
-
 ==================
 function with literal signature
 ==================
@@ -72,7 +70,6 @@ f = (x) => {
 }
 
 ---------------------
-
 
 (source_file
   (type_annotation
@@ -164,6 +161,7 @@ f = (msg, x) => {
             (application
               (identifier)
               (identifier))))))))
+
 ==================
 inline annotation with Maybe
 ==================
@@ -212,3 +210,78 @@ f = (Nothing :: Maybe Integer)
         (type_identifier)
         (type_identifier)))))
 
+==================
+Non unary constructors in type definition
+==================
+
+observe :: Whim a -> Wish Failure (Either Failure a)
+observe = (w) => pipe(
+  Whim.toWish,
+  map(Either.Right),
+)(w)
+---------------------
+
+(source_file
+  (type_annotation
+    (identifier)
+    (function_type
+      (type_application
+        (type_identifier)
+        (identifier))
+      (type_application
+        (type_identifier)
+        (type_identifier)
+        (parenthesized_type
+          (type_application
+            (type_identifier)
+            (type_identifier)
+            (identifier))))))
+  (assignment
+    (identifier)
+    (abstraction
+      (parameters
+        (identifier))
+      (application
+        (application
+          (identifier)
+          (access
+            (type_identifier)
+            (identifier))
+          (application
+            (identifier)
+            (access
+              (type_identifier)
+              (type_identifier))))
+        (identifier)))))
+
+==================
+spread type params
+==================
+
+f :: { ...r, name :: String } -> String
+f = (x) => ({...x, name: "yes"})
+
+---------------------
+(source_file
+  (type_annotation
+    (identifier)
+    (function_type
+      (record_type
+        (type_spread
+          (identifier))
+        (type_annotation
+          (identifier)
+          (type_identifier)))
+      (type_identifier)))
+  (assignment
+    (identifier)
+    (abstraction
+      (parameters
+        (identifier))
+      (parenthesized_expression
+        (record
+          (spread
+            (identifier))
+          (field
+            (identifier)
+            (string)))))))
